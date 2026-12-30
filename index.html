@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwest Instruments</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body id="top">
+<header class="top"><div class="in">
+  <a class="brand" href="index.html"><img src="photos/logo.png" alt="" onerror="this.remove()">Northwest Instruments</a>
+  <nav class="nav"><a href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="index.html#schools">Schools</a><a href="press-media.html">Press/Media</a><a href="partners.html">Partners</a><a href="contact.html">Contact</a></nav>
+  <a class="cta" href="non-profit.html">Non-Profit 501(c)(3)</a>
+</div></header>
+<main>
+<section class="hero">
+  <canvas id="staff" aria-hidden="true"></canvas>
+  <p class="eyebrow">For Underfunded Schools</p>
+  <h1>Procuring Instruments</h1>
+  <p class="sub">We procure instruments for underfunded schools to advance their music programs and allow all students to experience the joys of music.</p>
+  <div class="btns"><a class="btn dark" href="#schools">See the schools</a><a class="btn light" href="contact.html">Get in touch</a></div>
+</section>
+
+<div class="reel" aria-label="Photos from the schools"><div class="track"><a href="schools/palouse.html"><img src="photos/small/palouse-top.jpg" alt="Students at Garfield-Palouse School District with the donated instruments" loading="lazy"><span>Palouse</span></a><a href="schools/othello.html"><img src="photos/small/othello-top.jpg" alt="Students at McFarland Middle School with the donated instruments" loading="lazy"><span>Othello</span></a><a href="schools/kittitas.html"><img src="photos/small/kittitas-top.jpg" alt="Students at Kittitas School District with the donated instruments" loading="lazy"><span>Kittitas</span></a><a href="schools/thorp.html"><img src="photos/small/thorp-top.jpg" alt="Students at Thorp School District with the donated instruments" loading="lazy"><span>Thorp</span></a><a href="schools/winlock.html"><img src="photos/small/winlock-top.jpg" alt="Students at Winlock Middle and High School with the donated instruments" loading="lazy"><span>Winlock</span></a><a href="schools/castle-rock.html"><img src="photos/small/castle-rock-top.jpg" alt="Students at Castle Rock Middle and High School with the donated instruments" loading="lazy"><span>Castle Rock</span></a><a href="schools/tonasket.html"><img src="photos/small/tonasket-top.jpg" alt="Students at Tonasket Middle and High School with the donated instruments" loading="lazy"><span>Tonasket</span></a><a href="schools/republic.html"><img src="photos/small/republic-top.jpg" alt="Students at Republic School District (K-12) with the donated instruments" loading="lazy"><span>Republic</span></a><a href="schools/union-gap.html"><img src="photos/small/union-gap-top.jpg" alt="Students at Union Gap School with the donated instruments" loading="lazy"><span>Union Gap</span></a><a href="schools/prosser.html"><img src="photos/small/prosser-top.jpg" alt="Students at Prosser Middle and High School with the donated instruments" loading="lazy"><span>Prosser</span></a><a tabindex="-1" aria-hidden="true" href="schools/palouse.html"><img src="photos/small/palouse-top.jpg" alt="Students at Garfield-Palouse School District with the donated instruments" loading="lazy"><span>Palouse</span></a><a tabindex="-1" aria-hidden="true" href="schools/othello.html"><img src="photos/small/othello-top.jpg" alt="Students at McFarland Middle School with the donated instruments" loading="lazy"><span>Othello</span></a><a tabindex="-1" aria-hidden="true" href="schools/kittitas.html"><img src="photos/small/kittitas-top.jpg" alt="Students at Kittitas School District with the donated instruments" loading="lazy"><span>Kittitas</span></a><a tabindex="-1" aria-hidden="true" href="schools/thorp.html"><img src="photos/small/thorp-top.jpg" alt="Students at Thorp School District with the donated instruments" loading="lazy"><span>Thorp</span></a><a tabindex="-1" aria-hidden="true" href="schools/winlock.html"><img src="photos/small/winlock-top.jpg" alt="Students at Winlock Middle and High School with the donated instruments" loading="lazy"><span>Winlock</span></a><a tabindex="-1" aria-hidden="true" href="schools/castle-rock.html"><img src="photos/small/castle-rock-top.jpg" alt="Students at Castle Rock Middle and High School with the donated instruments" loading="lazy"><span>Castle Rock</span></a><a tabindex="-1" aria-hidden="true" href="schools/tonasket.html"><img src="photos/small/tonasket-top.jpg" alt="Students at Tonasket Middle and High School with the donated instruments" loading="lazy"><span>Tonasket</span></a><a tabindex="-1" aria-hidden="true" href="schools/republic.html"><img src="photos/small/republic-top.jpg" alt="Students at Republic School District (K-12) with the donated instruments" loading="lazy"><span>Republic</span></a><a tabindex="-1" aria-hidden="true" href="schools/union-gap.html"><img src="photos/small/union-gap-top.jpg" alt="Students at Union Gap School with the donated instruments" loading="lazy"><span>Union Gap</span></a><a tabindex="-1" aria-hidden="true" href="schools/prosser.html"><img src="photos/small/prosser-top.jpg" alt="Students at Prosser Middle and High School with the donated instruments" loading="lazy"><span>Prosser</span></a></div></div>
+
+<section class="nums" id="nums">
+  <div><b data-to="150" data-end="+">150+</b>instruments donated</div>
+  <div><b data-to="500" data-end="+">500+</b>students reached</div>
+  <div><b data-to="11" data-end="">11</b>rural Washington school districts</div>
+</section>
+
+<section class="where" id="schools">
+  <div class="pick">
+    <h2>School Partnerships</h2>
+    <p class="lead">We have partnered with 11 rural Washington school districts, procuring various band instruments according to the needs of the students.</p>
+    <div class="switch" id="switch" role="group" aria-label="Show an instrument"></div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+    <div class="rows" id="rows"></div>
+  </div>
+  <div class="mapbox" id="mapbox">
+    <svg viewBox="0 0 900 608" role="group" aria-label="Map of Washington with the schools">
+      <path class="land" d="M267.2 290.4L268.7 276.1L272.6 266.3L277.2 273.4L276.4 281.3L283.8 285.6L276.8 289.3L274.9 292.8L268.0 294.5L267.2 290.4ZM253.7 101.9L253.7 96.4L261.4 102.0L254.8 105.5L253.7 101.9ZM246.0 72.9L248.3 71.0L258.3 86.6L251.4 80.9L246.0 72.9ZM244.0 96.3L247.1 92.3L251.8 98.7L246.0 103.2L244.0 96.3ZM241.0 152.8L246.0 140.7L251.4 132.6L252.1 125.1L258.3 123.6L261.0 126.2L261.0 132.9L268.3 138.1L269.5 141.6L263.7 144.2L257.2 142.2L256.8 146.1L251.8 150.7L246.4 151.7L247.5 155.0L256.4 153.6L260.6 159.3L263.7 170.7L262.2 172.6L266.0 186.3L269.1 182.6L267.2 173.5L271.0 173.9L277.2 181.6L283.4 183.4L286.1 196.2L283.0 204.1L277.6 202.3L273.0 190.6L264.9 194.0L265.6 189.9L258.3 183.9L259.5 171.3L257.5 163.7L250.6 164.2L249.4 160.1L241.0 152.8ZM218.6 63.1L222.8 63.6L236.0 70.8L232.9 71.9L224.4 69.2L218.6 63.1ZM208.6 77.9L215.1 74.4L215.9 78.9L208.6 77.9ZM206.6 30.0L212.4 30.0L214.0 33.9L207.4 34.2L206.6 30.0ZM194.3 94.4L197.0 90.3L204.7 90.2L205.5 94.1L211.3 98.6L217.8 99.8L210.9 90.4L225.2 75.7L229.8 76.0L244.0 83.9L236.7 90.7L241.0 99.7L240.2 108.1L236.0 111.5L237.5 120.9L229.8 122.6L224.0 115.8L220.5 117.4L212.0 115.9L200.1 107.4L197.8 97.1L194.3 94.4ZM190.8 79.7L197.8 81.0L204.7 88.4L193.1 82.8L190.8 79.7ZM857.7 30.5L857.3 70.0L857.3 130.0L856.5 169.0L856.5 264.5L856.9 271.6L856.9 441.3L854.2 447.9L861.9 458.2L865.0 465.6L865.0 474.1L869.6 479.6L863.1 492.2L865.8 493.7L870.0 506.4L806.7 506.0L710.3 505.6L647.5 505.7L643.2 510.6L632.4 516.3L625.1 517.2L618.5 515.2L593.9 520.6L584.6 517.6L579.2 520.7L574.2 528.5L559.9 529.8L542.2 533.5L531.0 539.7L520.2 543.4L516.0 549.1L508.2 549.8L495.1 553.4L486.6 554.2L478.5 547.2L470.4 546.0L464.7 550.8L446.5 557.7L442.3 562.3L437.3 560.2L424.2 560.7L416.8 567.5L411.4 568.1L408.0 557.9L394.8 552.4L387.9 554.3L381.3 553.1L374.0 549.0L363.2 552.5L352.0 554.2L343.9 552.1L338.2 554.3L333.5 560.4L312.7 571.7L303.8 572.7L295.0 578.0L288.0 577.3L283.0 573.0L276.4 574.9L272.2 572.3L254.5 567.5L241.7 560.2L240.6 553.4L242.1 547.8L238.3 535.8L239.4 526.7L236.7 519.6L236.3 511.8L229.4 500.8L226.7 492.5L203.9 476.3L198.5 475.8L186.2 482.7L176.6 482.6L170.0 476.9L170.4 469.4L165.4 463.3L157.3 464.6L144.2 463.4L143.0 458.8L138.4 457.9L134.5 462.2L129.5 460.8L122.2 467.7L118.7 466.8L110.6 456.7L106.7 455.6L104.0 462.0L100.2 463.4L102.5 444.5L102.9 427.6L101.3 405.1L106.4 413.4L105.6 427.0L107.1 445.7L113.7 445.7L114.1 440.7L110.2 435.2L110.2 426.9L114.8 431.9L120.2 420.6L112.9 404.9L117.2 399.1L126.8 391.9L120.2 386.9L117.9 390.6L111.0 390.8L112.5 394.0L106.4 393.4L98.7 387.4L98.3 379.9L94.0 362.3L97.1 361.2L99.4 368.2L103.7 364.0L123.7 355.4L119.9 351.8L106.7 348.6L106.0 342.5L95.6 340.6L92.5 343.9L95.6 356.1L89.4 359.0L90.6 353.8L89.0 325.8L83.6 301.8L74.4 290.9L70.9 262.8L69.0 252.3L63.2 230.2L57.8 225.3L56.2 217.8L50.8 214.7L48.9 210.5L41.6 206.5L36.9 191.6L33.9 177.8L34.2 170.6L30.0 163.0L34.6 155.1L38.1 136.3L30.8 130.0L31.9 127.0L38.5 126.9L53.9 134.4L66.3 143.1L70.1 143.2L79.8 148.6L82.1 146.9L97.9 154.4L97.5 157.1L111.0 162.7L132.6 164.2L140.7 162.4L152.6 167.5L156.1 164.9L160.0 167.3L169.2 166.4L173.9 170.7L189.7 170.5L202.0 160.8L200.9 164.1L209.3 169.8L212.0 175.9L218.6 173.6L225.2 174.3L224.0 178.6L229.4 181.4L229.8 189.4L233.6 188.6L234.8 181.4L229.4 176.7L229.4 171.3L234.0 167.5L242.1 166.1L243.3 170.3L237.5 175.0L241.3 181.8L244.0 181.0L244.8 174.4L248.7 172.5L251.8 186.1L246.0 187.5L250.2 193.2L253.3 203.8L258.3 206.7L255.2 210.1L249.1 209.8L249.8 215.5L243.3 220.4L239.8 235.8L234.4 237.0L238.7 221.6L236.3 219.3L229.0 233.1L227.5 240.3L219.4 249.8L204.7 274.7L199.7 290.9L204.3 289.8L213.2 291.6L217.8 287.9L225.9 285.6L227.1 280.5L210.1 288.9L203.6 285.2L219.8 254.5L231.7 244.4L242.9 240.6L244.0 230.6L250.2 220.7L262.2 211.4L258.7 198.2L267.2 203.7L272.6 229.1L264.1 229.1L265.3 234.6L269.5 236.5L268.0 244.1L270.7 246.7L270.7 253.9L265.3 259.1L264.9 264.3L270.7 266.4L266.8 273.0L264.5 284.8L266.0 287.7L262.2 295.4L264.9 302.1L259.1 312.8L248.7 302.2L251.8 289.2L245.6 294.9L243.3 303.5L254.8 314.8L251.0 316.9L251.4 323.5L247.1 327.0L241.0 320.7L233.3 306.4L237.9 301.4L238.3 293.1L235.6 289.7L235.6 296.6L230.9 304.4L233.6 314.2L231.3 320.7L236.3 318.8L240.6 327.8L251.0 330.8L255.2 325.8L255.2 321.3L260.2 319.1L263.3 308.4L267.2 301.1L266.4 297.1L276.1 305.0L279.9 301.5L278.4 296.6L288.8 292.0L288.8 285.2L285.7 277.3L282.6 275.8L284.9 271.1L281.1 265.6L278.4 255.9L286.9 250.8L277.6 242.9L283.8 231.7L281.5 219.3L287.2 213.1L290.7 196.9L299.2 193.5L298.8 184.1L293.4 181.0L284.5 169.2L284.9 159.2L281.1 152.5L275.3 152.0L276.4 155.2L272.2 159.0L276.1 168.2L283.0 175.0L283.4 179.7L273.4 168.2L268.7 167.6L266.0 159.7L266.8 149.2L273.7 146.0L279.9 149.0L283.8 143.2L279.9 137.1L269.1 131.0L264.1 124.5L264.5 119.2L253.3 123.6L250.6 119.2L252.1 113.0L247.1 115.3L248.3 110.0L257.5 106.2L262.6 108.3L266.0 114.9L273.4 114.0L269.5 99.3L276.1 98.5L278.0 93.8L269.9 84.9L268.0 75.9L271.0 69.9L266.0 65.8L259.5 66.6L255.2 72.2L258.7 78.2L251.4 72.7L254.5 65.0L250.6 61.6L247.1 63.5L246.7 54.6L238.7 47.3L242.9 44.4L241.0 39.5L236.0 37.4L242.1 30.0L313.1 30.0L350.5 30.8L406.4 30.1L461.6 30.4L534.8 30.4L600.0 30.4L663.7 30.3L732.3 30.3L857.7 30.5Z"/>
+      <g class="ref" aria-hidden="true">
+        <circle cx="288" cy="251" r="5"/><text x="288" y="251" dx="12" dy="8">Seattle</text>
+        <circle cx="815" cy="243" r="5"/><text x="815" y="243" dx="-12" dy="-12" text-anchor="end">Spokane</text>
+      </g>
+      <g id="dots"></g>
+    </svg>
+    <a class="tip" id="tip" hidden><img id="tipimg" alt="" onerror="this.style.display='none'" onload="this.style.display=''"><span><b id="tipname"></b><i id="tipsub"></i><em>Open page &rarr;</em></span></a>
+  </div>
+</section>
+
+<section class="about">
+  <a href="schools/thorp.html"><img src="photos/thorp-top.jpg" alt="Students at Thorp School District with the donated instruments" loading="lazy"></a>
+  <div>
+    <h2>About</h2>
+    <p>We procure instruments for underfunded schools to advance their music programs and allow all students to experience the joys of music.</p>
+    <a class="btn dark" href="about.html">Learn More</a>
+  </div>
+</section>
+
+<section class="closing">
+  <div>
+    <h2>Donors</h2>
+    <p>Our progress and success would not be possible without our generous donors. Thank you to everyone that has supported us! We have featured previous donors on our Partners page.</p>
+    <a class="btn light" href="partners.html">Take Action</a>
+  </div>
+  <div>
+    <h2>Connect With Us</h2>
+    <p>Tel. (206)-465-3676<br>northwestinstruments@yahoo.com</p>
+    <a class="btn light" href="contact.html">Get in Touch</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><div class="in">
+  <div><b>Northwest Instruments</b><br>&copy; 2026 | Northwest Instruments | All Rights Reserved</div>
+  <div>Tel. (206)-465-3676<br><a href="mailto:northwestinstruments@yahoo.com">northwestinstruments@yahoo.com</a></div>
+  <nav><a href="index.html">Home</a><a href="about.html">About</a><a href="index.html#schools">Schools</a><a href="press-media.html">Press/Media</a><a href="partners.html">Partners</a><a href="contact.html">Contact</a><a href="non-profit.html">Non-Profit 501(c)(3)</a></nav>
+</div></footer>
+<script src="assets/schools.js"></script>
+<script src="assets/home.js"></script>
+<script src="assets/count.js"></script>
+<script src="assets/hero.js"></script>
+</body>
+</html>
