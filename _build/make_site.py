@@ -10,6 +10,8 @@ site/
   assets/count.js         the numbers that count up
   assets/hero.js          the moving music staff behind the home page headline
   assets/photos.js        click a photo to see it big
+  404.html                the page people see when an address does not exist
+  blank-1.html and others one small page per old Wix address, each sends the visitor to the new page
   get_photos.sh           run once: copies the photos from Wix into photos/
   photos/                 the photos (made by get_photos.sh)
 """
@@ -90,7 +92,7 @@ def foot(root):
 </div></footer>"""
 
 
-def page(title, root, here, main, scripts=(), viewer=False):
+def page(title, root, here, main, scripts=(), viewer=False, head=""):
     tags = "\n".join(f'<script src="{root}assets/{s}"></script>' for s in scripts)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -98,7 +100,7 @@ def page(title, root, here, main, scripts=(), viewer=False):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
-<link rel="stylesheet" href="{root}assets/site.css">
+<link rel="stylesheet" href="{root}assets/site.css">{head}
 </head>
 <body id="top">
 {top(root, here)}
@@ -329,6 +331,64 @@ def nonprofit():
     return page("Non-Profit 501 (c)(3) | Northwest Instruments", "", "", main, ("photos.js",), viewer=True)
 
 
+# ---------------------------------------------------------------- old Wix addresses and the not-found page
+SITE = "https://northwestinstruments.org"
+# Old Wix address -> new page. The old site named most school pages blank-1, blank-2 and so on.
+MOVED = [(s["old"], f'schools/{s["slug"]}.html') for s in SCHOOLS] + [
+    ("blank", "index.html#schools"),                                    # the old Donations page (list of schools)
+    ("donations/mcfarland-middle-school", "schools/othello.html"),      # McFarland Middle School is in Othello
+    ("non-profit501", "non-profit.html"),
+]
+
+
+def moved(old, new):
+    """A small page that sits at an old address and sends the visitor to the new page."""
+    up = "../" * old.count("/")
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Northwest Instruments</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{SITE}/{new.split('#')[0]}">
+<meta http-equiv="refresh" content="0; url={up}{new}">
+<script>location.replace("{up}{new}");</script>
+</head>
+<body>
+<p>This page has moved. <a href="{up}{new}">Open the new page.</a></p>
+</body>
+</html>
+"""
+
+
+def notfound():
+    """404.html. Links start with / because this page shows up at any address that does not exist."""
+    global ROOT
+    ROOT = "/"
+    rows = "".join(
+        f'<a href="/schools/{s["slug"]}.html"><span class="w"><span class="n">{e(s["name"])}</span>'
+        f'<span class="s">{e(s["leader"])}</span></span><span class="go">View page &rarr;</span></a>' for s in SCHOOLS)
+    table = json.dumps({"/" + old: "/" + new for old, new in MOVED}, indent=1)
+    head = f"""
+<meta name="robots" content="noindex">
+<script>
+// Old Wix addresses. Someone who lands here from one is sent to the new page.
+var MOVED = {table};
+var to = MOVED[location.pathname.replace(/\\/+$/, "").toLowerCase()];
+if (to) location.replace(to);
+</script>"""
+    main = f"""<main class="page">
+<section class="lost">
+  <h1>Page not found</h1>
+  <p>This address is not on the site. It may be an old link from before the site was rebuilt.</p>
+  <div class="btns"><a class="btn dark" href="/index.html">Go to the home page</a><a class="btn light" href="/contact.html">Contact us</a></div>
+</section>
+<h2 class="section">Schools</h2>
+<div class="rows">{rows}</div>
+</main>"""
+    return page("Page not found | Northwest Instruments", "/", "", main, head=head)
+
+
 # ---------------------------------------------------------------- write everything
 name_photos()
 if os.path.exists(OUT):
@@ -339,6 +399,10 @@ for name, build in [("index", home), ("about", about), ("press-media", press), (
     open(f"{OUT}/{name}.html", "w").write(build())
 for i, s in enumerate(SCHOOLS):
     open(f"{OUT}/schools/{s['slug']}.html", "w").write(school(i))
+open(f"{OUT}/404.html", "w").write(notfound())
+for old, new in MOVED:
+    os.makedirs(os.path.dirname(f"{OUT}/{old}.html"), exist_ok=True)
+    open(f"{OUT}/{old}.html", "w").write(moved(old, new))
 
 ROOT = ""
 data = [dict(name=s["name"], slug=s["slug"], school=s["school"], leader=s["leader"], side=s["side"],
@@ -379,4 +443,4 @@ curl -fsSL --retry 2 -o photos/logo.png "$MEDIA/{LOGO}/v1/fit/w_240,h_240,q_90/l
 echo
 echo "$(ls photos/*.jpg 2>/dev/null | wc -l | tr -d ' ') of {len(NAMES)} photos are in the photos folder. $failed failed."
 """)
-print("built", len(SCHOOLS), "school pages and 6 others,", len(NAMES), "photos")
+print("built", len(SCHOOLS), "school pages and 6 others,", len(MOVED), "old addresses, a not-found page,", len(NAMES), "photos")
